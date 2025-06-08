@@ -174,6 +174,17 @@ for the Pico's GPIO pins must be set correctly.   Avoid
 any situation in which a GPIO signal is driven from two different devices,
 to keep your hardware cool and happy.
 
+## The USB Cable
+
+We use the USB micro connector that is built in to the Pi Pico microcontroller boards.
+Consult their documentation.  Details about our program to run on the
+other end of the USB cable (e.g. tconsole) and the protocols we currently use
+are outside of the scope of this Hardware Reference.
+
+How to flash the Pico's firmware is also in the Pico documentation.
+You may use Thonny for Micro Python, CMake and GCC for C++, or any other language or programming environment
+you can find support for. 
+
 ## Powering the board
 
 The board is designed to be powered by the USB cable.
@@ -194,10 +205,27 @@ from a wide range of possible input voltages.
 Do that through an appropriate diode if the board might be USB-powered
 a the same time, which seems likely.)
 
+## Design Files and Schematic Diagrams
+
+* Schematic Page 1: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-schematic-page1.png
+
+* Schematic Page 2: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-schematic-page2.png
+
+* KICAD files: https://github.com/strickyak/tfr9/tree/main/tfr905h
+
+Also find Gerber files there, and a Bill of Materials `tfr905h-JLC-BOM.csv` 
+and a Placement file `tfr905h_cpl_top.csv` (for ordering circuit boards from 
+[jlcpcb.com](http://jlcpcb.com/ with everything except the Pi Pico and
+the 6309E assembled for you). 
+
+Assembled and tested TFR/905h cards will eventually available for purchase here:
+
+* https://computerconect.com/collections/coco-hardware 
+
 
 ## References
 
 * [The Motorola 6809E Data Sheet](https://colorcomputerarchive.com/repo/Documents/Microprocessors/MC6809/Motorola%20MC6809E%20HMOS%208%20Bit%20Microprocessor%20Datasheet.pdf) is the authority and applies to the 6309E almost fully. 
 
-
+* [Raspberry Pi Pico-series Microcontrollers](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
 
