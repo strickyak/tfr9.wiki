@@ -1,4 +1,4 @@
-The TFR/905 is a "single board computer"designed for the Hitachi HD63C09EP microprocessor (or CPU).
+The TFR/905 is a "single board computer" designed for the Hitachi HD63C09EP microprocessor (or CPU).
 The current revision of the board is the TFR/905h, as of May 2025.
 
 Often just called the "6309" for short, this CPU was lauched in 1982 as a "second source" for the Motorola 6809 CPU.
@@ -8,7 +8,7 @@ and has links to other references. Because it is so compatible with the Motorola
 [the 6809 Wikipedia page](https://en.wikipedia.org/wiki/Motorola_6809) also has applicable stories and insights,
 and sometimes we casually use the term 6809 to refer to either chip. 
 
-For the purpose of this hardware design, the important aspects of this CPU are
+For the purpose of this hardware design, the important aspects of this `HD63C09EP` CPU are
 
 *   The "C" means the CPU can be clocked at up to 3.5 MHz (and perhaps faster).
 
