@@ -136,19 +136,34 @@ This table shows the purpose of those six states.
 
 This table shows the exact pin assignments in those six states.
 
-| Counter State | GPIO 0 | GPIO 1 | GPIO 2 | GPIO 3 | GPIO 4 | GPIO 5 | GPIO 6 | GPIO 7 |
-|---------------|--------|--------|--------|--------|--------|--------|--------|--------|
-| 0 | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 |
-| 1 | A8 | A9 | A10 | A11 | A12 | A13 | A14 | A15 |
+| Counter State | Direction | GPIO 0 | GPIO 1 | GPIO 2 | GPIO 3 | GPIO 4 | GPIO 5 | GPIO 6 | GPIO 7 |
+|---------------|-----------|--------|--------|--------|--------|--------|--------|--------|--------|
+| 0 | < | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 |
+| 1 | < | A8 | A9 | A10 | A11 | A12 | A13 | A14 | A15 |
+| 2 | < | R/W | AVMA | LIC | BA | BS | BUSY | x | x |
+| 3 | < | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 |
+| 4 | > | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 |
+| 5 | L> | RESET | HALT | IRQ | FIRQ | NMI | x | x | x |
+| 6 | - | x | x | x | x | x | x | x | x |
+| 7 | - | x | x | x | x | x | x | x | x |
 
+Direction `<` means the named CPU signals are CPU outputs, copied to the G Bus, for inputs to the PICO.
 
+Direction `>` means the named CPU signals are CPU inputs, copied from the G Bus, from outputs from the PICO.
 
+Direction `L>` means the signals from the G Bus are latched when state 5 is left, and will persist until the next time
+the counter leaves state 5.  We will leave state 5, going to state 0, by using the Counter Reset Strobe. 
 
+The letter `x` means the signal is not connected or used. 
+As in input to the Pico, it will appear random.
+As an output from the Pico, it is ignored. 
 
+States 6 and 7 do not drive any signals to or from the G Bus.
+These states are not currently used, but could be used to
+relinquish the G Bus to external hardware. 
 
+Every signal on the 6309E CPU is used except for TSC (three state control).
 
-
-  
 
 ## References
 
