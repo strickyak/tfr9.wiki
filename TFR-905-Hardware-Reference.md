@@ -256,6 +256,9 @@ Assembled and tested TFR/905h cards will eventually available for purchase here:
 
 * [Pi Pico Pinout diagram](https://www.raspberrypi.com/documentation/microcontrollers/images/pico-2-r4-pinout.svg)
 
+* [6309/6809 Summary](https://web.archive.org/web/20180329043820/http://www.lomont.org/Software/Misc/CoCo/Lomont_6809.pdf)
+(donate to the [Internet Archive](https://archive.org/)!)
+
 ## License
 
 All hardware design files and our original software are available under the 
