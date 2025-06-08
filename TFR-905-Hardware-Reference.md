@@ -45,11 +45,13 @@ with Video, Sound, SPI or I2C or UART devices, or other ideas.
 ## TFR/905 Decisions
 
 Ebay has reliable sources for the HD63C09EP at under $3 (plus shipping and taxes) in single quantities.
-These parts have all been good an reliable, in our experience.
+Your author has used [this one](https://www.ebay.com/itm/375885991013) in particular.
+These parts have all been good and reliable.
 
 At the moment we prefer the pico2.  They are now widely available, and the extra speed and storage
 and the extra Programmable I/O block are well worth the extra dollar.  Depending on your intended
 usage, the pico2w (with wifi) may also be the best choice. 
+The Picos have also all been good and reliable.
 
 The Pi Pico is capable of totally managing all the pins of the 6309. 
 By that, we mean the Pico can provide the E and Q Clocks,
@@ -57,12 +59,47 @@ can act as ROM and RAM, and can act as I/O devices.
 It can also control other functions like RESET, HALT, and various interrupts.
 
 There are tradeoffs to be made, when deciding how many Pi Pico pins to use, and how to
-wire them up.   Speed was not a primary goal of the design, and we sacrifice
+wire them up.   Speed is not a primary goal of the design, and so we sacrifice
 a bit of speed for the goal of having more GPIO pins free.
-This led to the 905's approach of multiplexing signals on an 8-bit "G Bus"
+This led to the 905's approach of multiplexing signals on an 8-bit bus (we call the "G Bus")
 to and from the Pico, and the unique way of using a Binary Counter chip
-to control that multiplexing.  This technique is the heart of the 905
+to control that multiplexing.  This technique is the heart of the 905 design
 and will be explained below.
+
+## Pico GPIO Pins
+
+The 905 uses only 12 of the 26 available GPIO pins on the four
+official types of Pi Picos (pico1, pico1w, pico2, pico2w). 
+They are used in 3 different groups:
+
+* The G Bus.  GPIO pins 0 to 7 are a bi-directional bus.
+Many different signals are multiplexed onto this bus.
+
+* The two clock signals E (GPIO 8) and Q (GPIO 9).   These are outputs from
+the Pico and become inputs to the 6309 CPU.  
+See 
+[The Motorola 6809E Data Sheet](https://colorcomputerarchive.com/repo/Documents/Microprocessors/MC6809/Motorola%20MC6809E%20HMOS%208%20Bit%20Microprocessor%20Datasheet.pdf) 
+for details on these clock signals.
+
+* Two more outputs control the Binary Counter that controls the 905's
+multiplexing of the G Bus:  The Counter Reset Strobe (GPIO 10) and the
+Counter Increment Strobe (GPIO 11). 
+
+Summary:
+
+| GPIO Pin | Function on the TFR/905 |
+|----------|-------------------------|
+| 0 to 7   | The 8 signals of the G Bus |
+| 8        | E Clock |
+| 9        | Q Clock |
+| 10       | Counter Reset |
+| 11       | Counter Increment |
+| 12 to 22 | available for other uses |
+| 25       | LED (on pico1 and pico2, but not 1w or 2w) |
+| 26 to 28 | avaiable for other uses |
+
+
+
 
 
 
@@ -71,6 +108,10 @@ and will be explained below.
 
 
   
+
+## References
+
+* [The Motorola 6809E Data Sheet](https://colorcomputerarchive.com/repo/Documents/Microprocessors/MC6809/Motorola%20MC6809E%20HMOS%208%20Bit%20Microprocessor%20Datasheet.pdf) is the authority and applies to the 6309E almost fully. 
 
 
 
