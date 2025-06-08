@@ -147,6 +147,11 @@ This table shows the exact pin assignments in those six states.
 | 6 | - | x | x | x | x | x | x | x | x |
 | 7 | - | x | x | x | x | x | x | x | x |
 
+We have not marked whether signals are active high or low.  For instance,
+we have not drawn a bar over RESET, or otherwise marked it as Active Low.
+The multiplexing buffers are non-inverting, so these signals will have
+the exact same sense as shown in the Motorola 6809E Data Sheet.
+
 Direction `<` means the named CPU signals are CPU outputs, copied to the G Bus, for inputs to the PICO.
 
 Direction `>` means the named CPU signals are CPU inputs, copied from the G Bus, from outputs from the PICO.
@@ -163,6 +168,31 @@ These states are not currently used, but could be used to
 relinquish the G Bus to external hardware. 
 
 Every signal on the 6309E CPU is used except for TSC (three state control).
+
+In addition to changing the counter state, the "data direction"
+for the Pico's GPIO pins must be set correctly.   Avoid
+any situation in which a GPIO signal is driven from two different devices,
+to keep your hardware cool and happy.
+
+## Powering the board
+
+The board is designed to be powered by the USB cable.
+
+On the Pi Pico, that USB power provides a +5V output on the Pico's pin 40, "VBUS",
+which is used everywhere a +5V rail is needed.
+
+The Pi Pico also provides a +3.3V output on pin 36, "3V3",
+which is used everywhere a +3.3V rail is needed.
+
+Ground is the same rail (+0V) for everything on the board.
+
+Consult the Pi Pico hardware documentation for more information about
+how the Pico generates these voltages.  (For instance,
+if you want to power the board without using a powered USB
+cable, you can inject a positive voltage on pin 39, "VSYS", 
+from a wide range of possible input voltages.  
+Do that through an appropriate diode if the board might be USB-powered
+a the same time, which seems likely.)
 
 
 ## References
