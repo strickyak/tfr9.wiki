@@ -98,7 +98,7 @@ Summary:
 | 25       | LED (on pico1 and pico2, but not 1w or 2w) |
 | 26 to 28 | avaiable for other uses |
 
-## Multiplexing Binary Counter States
+## Multiplexing the G Bus based on the Binary Counter State
 
 The TFR/905 uses a 74HC161D "Nexperia Rising Edge Counter"
 to control multiplexing.  That chip is actually a 4-bit counter
