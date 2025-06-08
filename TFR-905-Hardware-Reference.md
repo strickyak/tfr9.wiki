@@ -167,7 +167,9 @@ States 6 and 7 do not drive any signals to or from the G Bus.
 These states are not currently used, but could be used to
 relinquish the G Bus to external hardware. 
 
-Every signal on the 6309E CPU is used except for TSC (three state control).
+Every signal on the 6309E CPU is made available to the Pico
+except for TSC (three state control), which is tied to Ground
+so it is inactive. You won't need it.
 
 In addition to changing the counter state, the "data direction"
 for the Pico's GPIO pins must be set correctly.   Avoid
