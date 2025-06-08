@@ -23,4 +23,35 @@ The CMOS chip draws less power and can be clocked more slowly when that is desir
 It has different electrical characteristics on its inputs and outputs,
 but is generally compatible with any typical TTL or CMOS chips (at 5V or 3.3V).
 
+## TFR/905 Goals
+
+The 905 was preceeded by the 901 and the 903.
+Compared to those and to some other 6809/6309 single board computers,
+these were the goals for the 905:
+
+*  Cheap to produce, using the economical options of 2-layer circuit boards, 100mm x 100mm total size.
+
+*  One vintage 6809-compatible CPU, capable of running OS-9 and NitrOS-9 operating systems,
+as well as common software for the Radio Shack (Tandy) Color Computers (versions 1, 2, and 3). 
+
+*  One [Raspberry Pi Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+controlling as much as possible of the vintage CPU's usage in software (or "firmware"),
+allowing use of any of the widely available and highly affordable Pi Pico models
+pico1 ($4), pico1w ($6), pico2 ($5), or pico2w ($7). 
+
+Ebay has reliable sources for the HD63C09EP at under $3 (plus shipping and taxes) in single quantities.
+These parts have all been good an reliable, in our experience.
+
+At the moment we prefer the pico2.  They are now widely available, and the extra speed and storage
+and the extra Programmable I/O block are well worth the extra dollar.  Depending on your intended
+usage, the pico2w (with wifi) may also be the best choice. 
+
+
+
+
+
+
+  
+
+
 
