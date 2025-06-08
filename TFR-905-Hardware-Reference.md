@@ -10,7 +10,7 @@ and sometimes we casually use the term 6809 to refer to either chip.
 
 For the purpose of this hardware design, the important aspects of this CPU are
 
-*   The "C" means the CPU can be clocked at 3.5MHz (and often more)
+*   The "C" means the CPU can be clocked at up to 3.5 MHz (and perhaps faster).
 
 *  The "E" means the clock is external to the CPU, which gives us more control.
 
@@ -18,5 +18,9 @@ For the purpose of this hardware design, the important aspects of this CPU are
 DIP sockets often used for CPUs of the 1970s and 1980s. 
 
 *  The 6309 uses CMOS technology, unlike the NMOS technology used in the Motorola 6809. 
+CMOS is somewhat important to us, but a 6809E might be able to work, too.
+The CMOS chip draws less power and can be clocked more slowly when that is desired.
+It has different electrical characteristics on its inputs and outputs,
+but is generally compatible with any typical TTL or CMOS chips (at 5V or 3.3V).
 
 
