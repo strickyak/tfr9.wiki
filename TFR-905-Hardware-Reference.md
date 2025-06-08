@@ -211,12 +211,12 @@ a the same time, which seems likely.)
 
 * Schematic Page 2: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-schematic-page2.png
 
-* KICAD files: https://github.com/strickyak/tfr9/tree/main/tfr905h
+* KICAD design files: https://github.com/strickyak/tfr9/tree/main/tfr905h
 
 Also find Gerber files there, and a Bill of Materials `tfr905h-JLC-BOM.csv` 
 and a Placement file `tfr905h_cpl_top.csv` (for ordering circuit boards from 
-[jlcpcb.com](http://jlcpcb.com/ with everything except the Pi Pico and
-the 6309E assembled for you). 
+[jlcpcb.com](http://jlcpcb.com/)
+ with everything except the Pi Pico and the 6309E assembled for you). 
 
 Assembled and tested TFR/905h cards will eventually available for purchase here:
 
@@ -228,4 +228,11 @@ Assembled and tested TFR/905h cards will eventually available for purchase here:
 * [The Motorola 6809E Data Sheet](https://colorcomputerarchive.com/repo/Documents/Microprocessors/MC6809/Motorola%20MC6809E%20HMOS%208%20Bit%20Microprocessor%20Datasheet.pdf) is the authority and applies to the 6309E almost fully. 
 
 * [Raspberry Pi Pico-series Microcontrollers](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+
+## License
+
+All hardware design files and our original software are available under the 
+[MIT License](https://github.com/strickyak/tfr9/blob/main/LICENSE).
+Software from other sources might be under their own licenses,
+so check the directories and files. 
 
