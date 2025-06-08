@@ -223,7 +223,7 @@ Only populate as many holes as you want.  You can add more later.
 
 You can get wires designed to slide over header pins to carry the signals
 to a breadboard.  (You can also usually use a wire-wrap tool to make 
-firm connections.)
+firm connections to header pins, as if they were wire-wrap posts.)
 
 Also the four large mounting holes in the four corners are Ground,
 as you would expect.  
