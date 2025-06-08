@@ -98,7 +98,48 @@ Summary:
 | 25       | LED (on pico1 and pico2, but not 1w or 2w) |
 | 26 to 28 | avaiable for other uses |
 
+## Multiplexing Binary Counter States
 
+The TFR/905 uses a 74HC161D "Nexperia Rising Edge Counter"
+to control multiplexing.  That chip is actually a 4-bit counter
+(counts 0 to 15), but we use it as a 3-bit counter (counts 0 to 7),
+and of those eight states we only use the first six (counts 0 to 5, inclusive). 
+
+Two signals from the Pico, the Counter Reset Strobe (GPIO pin 10)
+and the Counter Increment Strobe (GPIO pin 11) control the counter.
+By toggling the Reset Strobe, you can reset the counter to state 0.
+By toggling the Increment Strobe, you can increment the counter state
+to the next whole number (0 to 1, 1 to 2, etc).
+
+The Reset Strobe is "active low", so we output a High state on this
+pin most of the time, but when we want to reset the counter,
+we change it to a Low state for a few nanoseconds and then
+back High again.  The counter resets as soon as it sees the Low input.
+
+The Increment Strobe is "rising edge" triggered, so we output a High state
+on this pin most of the time, but when we want to increment the
+counter, we change it to a Low state for a few nanoseconds and then
+back High again.   The counter increments right after the signal
+rises back High.  (TODO: would our computer run faster if we keep it low most
+of the time, and use a High strobe to increment?)
+
+This table shows the purpose of those six states.
+
+| Counter State | Multiplexing action |
+|---------------|---------------------|
+| 0 | The CPU's Address bus A0 to A7 drives the G Bus |
+| 1 | The CPU's Address bus A8 to A15 drives the G Bus |
+| 2 | The CPU's status outputs (R/W et al) drive the G Bus |
+| 3 | The CPU's Data bus D0 to D7 drives the G Bus |
+| 4 | The G Bus drives the CPU's Data bus D0 to D7 |
+| 5 | The G Bus is latched, controlling the CPU's RESET, HALT, IRQ, et al |
+
+This table shows the exact pin assignments in those six states.
+
+| Counter State | GPIO 0 | GPIO 1 | GPIO 2 | GPIO 3 | GPIO 4 | GPIO 5 | GPIO 6 | GPIO 7 |
+|---------------|--------|--------|--------|--------|--------|--------|--------|--------|
+| 0 | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 |
+| 1 | A8 | A9 | A10 | A11 | A12 | A13 | A14 | A15 |
 
 
 
