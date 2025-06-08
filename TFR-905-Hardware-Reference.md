@@ -39,12 +39,31 @@ controlling as much as possible of the vintage CPU's usage in software (or "firm
 allowing use of any of the widely available and highly affordable Pi Pico models
 pico1 ($4), pico1w ($6), pico2 ($5), or pico2w ($7). 
 
+*  Leave lots of Raspberry Pi Pico GPIO pins free so they can be used for experimentation
+with Video, Sound, SPI or I2C or UART devices, or other ideas. 
+
+## TFR/905 Decisions
+
 Ebay has reliable sources for the HD63C09EP at under $3 (plus shipping and taxes) in single quantities.
 These parts have all been good an reliable, in our experience.
 
 At the moment we prefer the pico2.  They are now widely available, and the extra speed and storage
 and the extra Programmable I/O block are well worth the extra dollar.  Depending on your intended
 usage, the pico2w (with wifi) may also be the best choice. 
+
+The Pi Pico is capable of totally managing all the pins of the 6309. 
+By that, we mean the Pico can provide the E and Q Clocks,
+can act as ROM and RAM, and can act as I/O devices.
+It can also control other functions like RESET, HALT, and various interrupts.
+
+There are tradeoffs to be made, when deciding how many Pi Pico pins to use, and how to
+wire them up.   Speed was not a primary goal of the design, and we sacrifice
+a bit of speed for the goal of having more GPIO pins free.
+This led to the 905's approach of multiplexing signals on an 8-bit "G Bus"
+to and from the Pico, and the unique way of using a Binary Counter chip
+to control that multiplexing.  This technique is the heart of the 905
+and will be explained below.
+
 
 
 
