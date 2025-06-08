@@ -207,11 +207,34 @@ from a wide range of possible input voltages.
 Do that through an appropriate diode if the board might be USB-powered
 a the same time, which seems likely.)
 
+## Adding Header Pins
+
+The board contains holes for header pins beside every pin on the 6309E
+and beside every pin on the Pi Pico.  There are also a couple other
+smaller sets of holes for header pins.
+
+The most common header pins will fit.  The spacing is the standard
+0.1 inch, or 2.54 mm, as used for Arduino and Raspberry Pi headers.
+(Get single row, not double row, headers.) 
+
+Don't be afraid to solder some header pins on, if you want to experiment.
+Stick the short ends of the headers through the holes and solder underneath.
+Only populate as many holes as you want.  You can add more later. 
+
+You can get wires designed to slide over header pins to carry the signals
+to a breadboard.  (You can also usually use a wire-wrap tool to make 
+firm connections.)
+
+Also the four large mounting holes in the four corners are Ground,
+as you would expect.  
+
 ## Design Files and Schematic Diagrams
 
 * Schematic Page 1: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-schematic-page1.png
 
 * Schematic Page 2: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-schematic-page2.png
+
+* PCB Image: https://github.com/strickyak/tfr9/blob/main/tfr905h/tfr905h-pcb.png
 
 * KICAD design files: https://github.com/strickyak/tfr9/tree/main/tfr905h
 
