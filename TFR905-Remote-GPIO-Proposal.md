@@ -24,6 +24,11 @@ port that accessed it, shutting down the old subsystem
 and starting a new one. Then we don't have to define
 an "ownership" metaprotocol on the 6309.  
 
+
+The 6309 port addresses can be changed --
+they're very flexible in our firmware --
+but this document will make a starting proposal.
+
 ## Simple Remote LED (the built-in LED on the Pi Pico board). 
 
 Read or write the low bit of 6309 address $FF0B.
@@ -39,7 +44,6 @@ the LED will turn off.
 
 ## Simple Remote GPIO
 
-The 6309 port addresses can be changed, but here's a starting proposal.
 
 | 6309 Address | Name | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Comment |
 |--------------|------|----|----|----|----|----|----|----|----|---------|
