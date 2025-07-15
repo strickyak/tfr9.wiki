@@ -13,6 +13,9 @@ Let's call them Port Y (since the Y chromosome in humans is shorter).
 Since the LED is always an output, is not in either port X or Y,
 but is handled separately. 
 
+Pi Pico pinout diagrams are available here:
+https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+
 ## Simple Remote LED (the built-in LED on the Pi Pico board). 
 
 Read or write the low bit of 6309 address $FF0B.
@@ -39,3 +42,27 @@ The 6309 port addresses can be changed, but here's a starting proposal.
 
 
 
+
+
+
+
+
+
+
+## 6309 Port Address Summary
+
+| Address | Purpose |
+|---------|---------|
+| $FF00   | TurbOSim Transmit  |
+| $FF01   | TurbOSim Receive   |
+| $FF02   | TurbOSim Status    |
+| $FF03   | TurbOSim Control   |
+| $FF0[0123] | PIA0 in a Coco |
+| $FF08   | (future) Debug Logging to PC TConsole `_log` file |
+| $FF09   | (future) Control commands to PC TConsole (e.g. reboot, reflash) |
+| $FF0B   | LED output |
+| $FF0C   | GPIO Port X Data |
+| $FF0D   | GPIO Port Y Data | 
+| $FF0E   | GPIO Port X Direction |
+| $FF0F   | GPIO Port Y Direction | 
+| $FF1[CDEF] | PIA0 alias used in Coco ROM |
