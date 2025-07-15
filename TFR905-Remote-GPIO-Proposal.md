@@ -3,7 +3,7 @@ The TFR/905 uses GPIO pins 0 to 11 internally for clocking the 6309 and multiple
 That leaves the following for experimentaion: eleven pins 12 to 22, and three pins 26 to 28. 
 There's also the LED output on pin 25 (assuming you aren't using a "W" version of the Pi Pico).
 
-The first eight free pins 12 to 19 can be used for High Speed Transmit,
+The first eight free pins 12 to 19 can be used for High Speed Transmit (on a Pico2),
 like emitting video signals, so we'll consider them one group.
 Let's call them Port X.
 
@@ -82,6 +82,18 @@ and define some ports to configure and use them:
 | 14,15     | I2C 1 |
 | 12-15     | SPI 1 |
 | 16-19     | SPI 0 |
+
+## (TODO) High Speed Transmit (HSTX)
+
+Because of the memory and bandwidth requirements,
+providing HSTX to the 6309 is probably going too far!
+
+However building a VGA subsystem in the firmware
+that displays some portion of the 6309's RAM
+as a text or graphics framebuffer -- perhaps
+emulating some modes of the VDG+SAM -- 
+should be possible, but costs some RAM and CPU
+resources in the Pico.  
 
 ## 6309 Port Address Summary
 
