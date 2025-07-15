@@ -59,6 +59,10 @@ or anything else that was using the pin.
 
 **Q:** Do we need pull-ups?  Should inputs default to pull-up?
 
+**A:** Yes, or else all unused input pins will have to be connected
+to a power rail by the user (to avoid the high-current-middle-voltage
+problem of CMOS), and that's a pain. 
+
 ## Simple Remote PWM stereo audio ouptut (i.e. Orchestra-90)
 
 Write an unsigned byte to $FF7A for GPIO Pin 22 (conventionally, left channel)
