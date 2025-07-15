@@ -47,10 +47,11 @@ the LED will turn off.
 
 | 6309 Address | Name | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Comment |
 |--------------|------|----|----|----|----|----|----|----|----|---------|
-| $FF0C        | X Data | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Read pin values.  Write pin values, for outputs. |
-| $FF0D        | Y Data |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
-| $FF0E        | X Direction | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Write 0 for input, 1 for output. Defaults to input. |
-| $FF0F        | Y Direction |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
+| $FF0B        | LED output  |   - |   - |   - |   - |   - |   - |   - | LED | Output only. 0=Off. 1=On. |
+| $FF0C        | Port X Data | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Read pin values.  Write pin values, for outputs. |
+| $FF0D        | Port Y Data |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
+| $FF0E        | Port X Direction | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Write 0 for input, 1 for output. Defaults to input. |
+| $FF0F        | Port Y Direction |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
 
 **NOTE:** Each time you use port X or port Y, **all GPIO pins** in that
 port will become owned by the port, stopping PWM or SPI
