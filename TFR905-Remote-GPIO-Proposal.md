@@ -120,3 +120,11 @@ Again: The 6309 port addresses can be changed -- they're very flexible in our fi
 | $FF1[CDEF] | PIA0 alias used in Coco ROM |
 | $FF7A   | Left audio channel analog value (unsigned byte), GPIO Pin 22 |
 | $FF7B   | Right audio channel analog value (unsigned byte), GPIO Pin 28 |
+| $FF9[012] | GIME emulation (for Level 2 on coco3) |
+| $FFA[0-F] | GIME MMU emulation (for Level 2 on coco3) |
+
+Download Tim's Super Helpful "Color Computer Hardware Reference"
+from a link at the bottom of this page:
+https://tlindner.macmess.org/?page_id=767
+
+
