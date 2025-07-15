@@ -10,6 +10,8 @@ including clock, ROM, RAM, peripheral devices, and a USB connection to the outsi
 
 * [The Hardware Reference](TFR-905-Hardware-Reference)
 
+* [Remote GPIO Proposal](TFR905-Remote-GPIO-Proposal)
+
 ![Picture of the circuit board](https://raw.githubusercontent.com/strickyak/tfr9/refs/heads/main/tfr905h/tfr905h-jlcpcb-3d.png)
 
 ![Schematic page 1](https://raw.githubusercontent.com/strickyak/tfr9/refs/heads/main/tfr905h/tfr905h-schematic-page1.png)
