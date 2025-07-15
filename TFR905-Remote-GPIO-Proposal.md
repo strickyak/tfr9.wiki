@@ -16,6 +16,14 @@ but is handled separately.
 Pi Pico pinout diagrams are available here:
 https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
 
+Inside the Pi Pico, each GPIO ports is "owned" by some hardware
+component, such as GPIO, PIO, PWM, UART, SPI, I2C. 
+We can make the firmware smart enough to automatically
+change the ownership to correspond to the last 6309 
+port that accessed it, shutting down the old subsystem
+and starting a new one. Then we don't have to define
+an "ownership" metaprotocol on the 6309.  
+
 ## Simple Remote LED (the built-in LED on the Pi Pico board). 
 
 Read or write the low bit of 6309 address $FF0B.
@@ -53,6 +61,27 @@ Google AI Summary: """Cheap headphones typically have low impedance, usually in 
 A more complex circuit is at the bottom of this schematic:
 https://datasheets.raspberrypi.com/rp2040/vga-for-pico-w-schematics.pdf
 
+## TODO: Remote Interrupt
+
+Any of the GPIO pins can cause an interrupt in the Pi Pico.
+But we probably don't even need to use that, because we already have a 
+tight loop that can poll GPIO pins. 
+
+Provide a port to configure some GPIO pin transition
+to trigger an IRQ or FIRQ or NMI on the 6309.
+
+## TODO: Remote UART, SPI, and I2C
+
+Suggest these pins for using the Pico's hardware serial protocols,
+and define some ports to configure and use them:
+
+| GPIO Pins | Available Hardware serial |
+|-----------|---------------------------|
+| 12,13     | UART 0 |
+| 12,13     | I2C 0 |
+| 14,15     | I2C 1 |
+| 12-15     | SPI 1 |
+| 16-19     | SPI 0 |
 
 ## 6309 Port Address Summary
 
