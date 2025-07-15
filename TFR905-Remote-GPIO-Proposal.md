@@ -52,6 +52,10 @@ the LED will turn off.
 | $FF0E        | X Direction | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Write 0 for input, 1 for output. Defaults to input. |
 | $FF0F        | Y Direction |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
 
+**NOTE:** Each time you use port X or port Y, **all GPIO pins** in that
+port will become owned by the port, stopping PWM or SPI
+or anything else that was using the pin. 
+
 ## Simple Remote PWM stereo audio ouptut (i.e. Orchestra-90)
 
 Write an unsigned byte to $FF7A for GPIO Pin 22 (conventionally, left channel)
