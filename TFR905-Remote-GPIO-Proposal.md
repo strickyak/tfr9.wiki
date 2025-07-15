@@ -10,16 +10,32 @@ Let's call them Port X.
 The other group will just contain 6 pins, 20 to 22 and 26 to 28.
 Let's call them Port Y (since the Y chromosome in humans is shorter).
 
-## Simple GPIO
+Since the LED is always an output, is not in either port X or Y,
+but is handled separately. 
+
+## Simple Remote LED (the built-in LED on the Pi Pico board). 
+
+Read or write the low bit of 6309 address $FF0B.
+Write 0 for LED off and 1 for LED on.
+
+The first time you read or write this port,
+the LED will become "owned" by this address,
+and will cease its default behavior (which is currently to
+show when interrupts are pending). 
+
+If you read from this port before you write to it,
+the LED will turn off. 
+
+## Simple Remote GPIO
 
 The 6309 port addresses can be changed, but here's a starting proposal.
 
 | 6309 Address | Name | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Comment |
 |--------------|------|----|----|----|----|----|----|----|----|---------|
 | $FF0C        | X Data | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Read pin values.  Write pin values, for outputs. |
-| $FF0D        | Y Data |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same) |
-
-
+| $FF0D        | Y Data |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
+| $FF0E        | X Direction | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Write 0 for input, 1 for output. Defaults to input. |
+| $FF0F        | Y Direction |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
 
 
 
