@@ -40,13 +40,18 @@ The 6309 port addresses can be changed, but here's a starting proposal.
 | $FF0E        | X Direction | G19 | G18 | G17 | G16 | G15 | G14 | G13 | G12 | Write 0 for input, 1 for output. Defaults to input. |
 | $FF0F        | Y Direction |   - |   - | G28 | G27 | G26 | G22 | G21 | G20 | (same as above) |
 
+## Simple Remote PWM stereo audio ouptut (i.e. Orchestra-90)
 
+Write an unsigned byte to $FF7A for GPIO Pin 22 (conventionally, left channel)
+or $FF7B for GPIO Pin 28 (conventionally, right channel)
+to create a high frequency PWM output whose duty cycle simulates an
+analog voltage level when low-pass-filtered down to Audio frequency range.  
 
+TODO: Calculate simplest RC circuit to safely attach cheap headphones.
+Google AI Summary: """Cheap headphones typically have low impedance, usually in the range of 16 to 32 ohms, which makes them compatible with most portable devices like smartphones and laptops without requiring external amplifiers. While some budget studio headphones might be in the 32-80 ohm range for versatility, generally, low-impedance headphones are easier to drive, meaning they can reach higher volumes with lower output voltage from your device"""
 
-
-
-
-
+A more complex circuit is at the bottom of this schematic:
+https://datasheets.raspberrypi.com/rp2040/vga-for-pico-w-schematics.pdf
 
 
 ## 6309 Port Address Summary
@@ -66,3 +71,5 @@ The 6309 port addresses can be changed, but here's a starting proposal.
 | $FF0E   | GPIO Port X Direction |
 | $FF0F   | GPIO Port Y Direction | 
 | $FF1[CDEF] | PIA0 alias used in Coco ROM |
+| $FF7A   | Left audio channel analog value (unsigned byte), GPIO Pin 22 |
+| $FF7B   | Right audio channel analog value (unsigned byte), GPIO Pin 28 |
