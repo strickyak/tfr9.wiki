@@ -57,6 +57,8 @@ the LED will turn off.
 port will become owned by the port, stopping PWM or SPI
 or anything else that was using the pin. 
 
+**Q:** Do we need pull-ups?  Should inputs default to pull-up?
+
 ## Simple Remote PWM stereo audio ouptut (i.e. Orchestra-90)
 
 Write an unsigned byte to $FF7A for GPIO Pin 22 (conventionally, left channel)
