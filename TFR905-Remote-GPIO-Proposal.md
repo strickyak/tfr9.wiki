@@ -101,6 +101,8 @@ resources in the Pico.
 
 ## 6309 Port Address Summary
 
+Again: The 6309 port addresses can be changed -- they're very flexible in our firmware -- but this document will make a starting proposal.
+
 | Address | Purpose |
 |---------|---------|
 | $FF00   | TurbOSim Transmit  |
